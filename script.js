@@ -268,7 +268,7 @@ burgerBtn.addEventListener('click', () => {
   burgerBtn.setAttribute('aria-expanded', String(isOpen));
 });
 
-/* ==================== GALERIES & CARTES ==================== */
+/* ==================== GALERIES & CARTES (SANS COMMENTAIRE SOUS LES PHOTOS) ==================== */
 let currentLightboxList = [];
 let currentLightboxIndex = 0;
 
@@ -284,7 +284,7 @@ function createMemoryCard(item, indexInList, listRef, showCategoryTag = false) {
   if (item.type === 'image') {
     const img = document.createElement('img');
     img.src = item.src;
-    img.alt = item.title;
+    img.alt = item.title || 'Souvenir';
     img.loading = 'lazy';
     mediaWrap.appendChild(img);
 
@@ -292,7 +292,7 @@ function createMemoryCard(item, indexInList, listRef, showCategoryTag = false) {
     badge.className = 'media-badge';
     badge.textContent = showCategoryTag
       ? `${CATEGORY_LABELS[item.category] || item.category} • ${itemYear}`
-      : `PHOTO • ${itemYear}`;
+      : `${itemYear}`;
     mediaWrap.appendChild(badge);
 
     mediaWrap.addEventListener('click', () => {
@@ -315,15 +315,12 @@ function createMemoryCard(item, indexInList, listRef, showCategoryTag = false) {
     const badge = document.createElement('span');
     badge.className = 'media-badge';
     badge.textContent = showCategoryTag
-      ? `${CATEGORY_LABELS[item.category] || item.category} • VIDÉO ▶`
-      : `VIDÉO ▶ • ${itemYear}`;
+      ? `${CATEGORY_LABELS[item.category] || item.category} • ▶`
+      : `VIDÉO ▶`;
     mediaWrap.appendChild(badge);
   }
 
-  const info = document.createElement('div');
-  info.className = 'memory-info';
-  info.innerHTML = `<span class="memory-loc">${item.location} • ${itemYear}</span><h3 class="memory-title">${item.title}</h3>`;
-  card.append(mediaWrap, info);
+  card.append(mediaWrap);
   return card;
 }
 
@@ -359,7 +356,7 @@ function renderFeatured() {
   featuredItems.forEach((item, idx) => featuredGrid.appendChild(createMemoryCard(item, idx, featuredItems, true)));
 }
 
-/* ==================== ONGLET ANNÉES : CHOIX OBLIGATOIRE ANNÉE PAR ANNÉE ==================== */
+/* ==================== ONGLET ANNÉES ==================== */
 let selectedYear = null;
 let activeYearMediaType = 'all';
 let currentYearPage = 1;
@@ -545,9 +542,7 @@ function updateLightbox() {
   const item = currentLightboxList[currentLightboxIndex];
   if (!item) return;
   lbImage.src = item.src;
-  lbImage.alt = item.title;
-  document.getElementById('lbLocation').textContent = `${item.location} • ${getItemYear(item)}`;
-  document.getElementById('lbTitle').textContent = item.title;
+  lbImage.alt = item.title || 'Souvenir';
   document.getElementById('lbCounter').textContent = `${currentLightboxIndex + 1} / ${currentLightboxList.length}`;
 }
 
@@ -581,7 +576,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') stepLightbox(1);
 });
 
-/* ==================== GLOBE 3D : TARBES (FRANCE) -> THAÏLANDE ==================== */
+/* ==================== GLOBE 3D MANUEL : TARBES -> THAÏLANDE ==================== */
 let globeController = null;
 
 function createWorldMapTexture() {
@@ -739,7 +734,6 @@ function initOrResizeGlobe() {
   }
   const flightCurve = new THREE.CatmullRomCurve3(arcPoints);
 
-  // Flèche rouge reliant Tarbes à la Thaïlande
   globeGroup.add(new THREE.Mesh(new THREE.TubeGeometry(flightCurve, 72, 0.018, 10, false), new THREE.MeshBasicMaterial({ color: 0xef4444 })));
   globeGroup.add(new THREE.Mesh(new THREE.TubeGeometry(flightCurve, 72, 0.034, 10, false), new THREE.MeshBasicMaterial({ color: 0xf87171, transparent: true, opacity: 0.3 })));
 
@@ -748,7 +742,6 @@ function initOrResizeGlobe() {
   arrowHead.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), flightCurve.getTangent(0.985).normalize());
   globeGroup.add(arrowHead);
 
-  // Avion 3D
   const airplane = createAirplaneMesh();
   globeGroup.add(airplane);
 
@@ -758,16 +751,49 @@ function initOrResizeGlobe() {
   }
   focusOnRoute();
 
-  let isDragging = false, prevX = 0, prevY = 0, autoRotate = true;
-  stage.addEventListener('pointerdown', (e) => { isDragging = true; autoRotate = false; prevX = e.clientX; prevY = e.clientY; });
-  window.addEventListener('pointermove', (e) => {
-    if (!isDragging) return;
-    globeGroup.rotation.y += (e.clientX - prevX) * 0.0065;
-    globeGroup.rotation.x = Math.max(-0.85, Math.min(1.05, globeGroup.rotation.x + (e.clientY - prevY) * 0.0055));
-    prevX = e.clientX; prevY = e.clientY;
+  // Rotation 100 % manuelle (aucune rotation automatique H24)
+  let isDragging = false;
+  let prevX = 0;
+  let prevY = 0;
+  let velX = 0;
+  let velY = 0;
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    isDragging = true;
+    velX = 0;
+    velY = 0;
+    prevX = e.clientX;
+    prevY = e.clientY;
+    stage.setPointerCapture(e.pointerId);
   });
-  window.addEventListener('pointerup', () => { if (isDragging) { isDragging = false; setTimeout(() => { autoRotate = true; }, 1800); } });
-  document.getElementById('resetGlobeBtn').addEventListener('click', () => { focusOnRoute(); autoRotate = true; });
+
+  stage.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - prevX;
+    const dy = e.clientY - prevY;
+    velY = dx * 0.007;
+    velX = dy * 0.006;
+    globeGroup.rotation.y += velY;
+    globeGroup.rotation.x = Math.max(-1.1, Math.min(1.1, globeGroup.rotation.x + velX));
+    prevX = e.clientX;
+    prevY = e.clientY;
+  });
+
+  function stopDragging(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    try { stage.releasePointerCapture(e.pointerId); } catch (_) {}
+  }
+
+  stage.addEventListener('pointerup', stopDragging);
+  stage.addEventListener('pointercancel', stopDragging);
+
+  document.getElementById('resetGlobeBtn').addEventListener('click', () => {
+    velX = 0;
+    velY = 0;
+    focusOnRoute();
+  });
 
   const pinTarbesEl = document.getElementById('pinTarbes');
   const pinThailandEl = document.getElementById('pinThailand');
@@ -788,7 +814,14 @@ function initOrResizeGlobe() {
     requestAnimationFrame(animate);
     if (!document.getElementById('view-voyages').classList.contains('active')) return;
     const delta = Math.min(clock.getDelta(), 0.05);
-    if (autoRotate && !isDragging) globeGroup.rotation.y += delta * 0.24;
+
+    // Inertie douce uniquement quand tu viens de le lancer, puis arrêt complet
+    if (!isDragging && (Math.abs(velX) > 0.0001 || Math.abs(velY) > 0.0001)) {
+      globeGroup.rotation.y += velY;
+      globeGroup.rotation.x = Math.max(-1.1, Math.min(1.1, globeGroup.rotation.x + velX));
+      velX *= 0.9;
+      velY *= 0.9;
+    }
 
     flightProgress = (flightProgress + delta * 0.19) % 1;
     const easedT = flightProgress * flightProgress * (3 - 2 * flightProgress);
@@ -832,4 +865,11 @@ resetYearSelection();
 const initialHash = window.location.hash.replace('#', '');
 if (['accueil', 'albanie', 'majorque', 'paris', 'lifestyle', 'annees', 'voyages'].includes(initialHash)) {
   switchView(initialHash, false);
+}
+
+// Enregistrement du Service Worker pour installation sur iPhone et Android
+if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
 }
