@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notre Vie — Carnet Intime à Deux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Décors romantiques subtils en arrière-plan -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="glow glow-1"></span>
+    <span class="glow glow-2"></span>
+    <span class="glow glow-3"></span>
+  </div>
+
+  <!-- Barre de navigation principale -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#accueil" class="brand" data-nav="accueil" aria-label="Accueil Notre Vie">
+        <span class="brand-icon" aria-hidden="true">✈</span>
+        <span class="brand-text">
+          <span class="brand-script">Notre Vie</span>
+          <span class="brand-sub">CARNET INTIME À DEUX</span>
+        </span>
+      </a>
+
+      <button class="burger-btn" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navigation des destinations">
+        <button class="nav-link active" data-nav="accueil">Accueil</button>
+        <button class="nav-link" data-nav="albanie">
+          <span class="nav-dot"></span>Albanie
+        </button>
+        <button class="nav-link" data-nav="majorque">
+          <span class="nav-dot"></span>Majorque
+        </button>
+        <button class="nav-link" data-nav="paris">
+          <span class="nav-dot"></span>Paris
+        </button>
+        <button class="nav-link" data-nav="lifestyle">
+          <span class="nav-dot"></span>Lifestyle
+        </button>
+        <button class="nav-link" data-nav="annees">
+          <span class="nav-dot"></span>Années
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- ==================== INTERFACE 1 : ACCUEIL ==================== -->
+    <section class="view active" id="view-accueil" data-view="accueil">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="passport-badge">
+              <span>♥ NOTRE VIE</span>
+              <span class="sep">•</span>
+              <span>NOUS DEUX</span>
+            </div>
+            <h1 class="hero-title">
+              Journal intime <em>d’une vie à deux</em>
+            </h1>
+            <p class="hero-desc">
+              Nos voyages, nos parenthèses et tous nos petits instants du quotidien réunis au même endroit, rien que pour nous.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-nav="albanie">
+                Découvrir l’Albanie <span aria-hidden="true">→</span>
+              </button>
+              <button class="btn btn-secondary" data-nav="annees">
+                Explorer par année
+              </button>
+            </div>
+
+          </div>
+
+          <div class="hero-visual">
+            <div class="polaroid-stack">
+              <figure class="polaroid polaroid-main">
+                <img src="media/accueil/hero.jpg" alt="Coucher de soleil face à la mer en Albanie" />
+                <figcaption>
+                  <span class="polaroid-script">Coucher de soleil à deux</span>
+                  <span class="polaroid-tag">ALB • 2026</span>
+                </figcaption>
+              </figure>
+              <figure class="polaroid polaroid-secondary">
+                <img src="media/accueil/souvenir-paris.jpg" alt="Selfie devant la Tour Eiffel à Paris" />
+                <figcaption>
+                  <span class="polaroid-script">Sous la Tour Eiffel</span>
+                  <span class="polaroid-tag">PAR • 2026</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trajectoire de voyage décorative -->
+        <div class="flight-divider" aria-hidden="true">
+          <span class="line"></span>
+          <span class="plane">✈</span>
+          <span class="line"></span>
+        </div>
+
+        <!-- Cartes des destinations du menu -->
+        <div class="section-head">
+          <span class="eyebrow">NOS CHAPITRES</span>
+          <h2>Choisis une destination</h2>
+          <p>Explore nos albums photo et vidéo par escale, retrouve nos moments du quotidien ou parcours nos souvenirs par année.</p>
+        </div>
+
+        <div class="destinations-grid">
+          <article class="dest-card" data-nav="albanie" tabindex="0" role="button">
+            <div class="dest-cover">
+              <img src="media/albanie/albanie-25.jpg" alt="Eaux turquoise de Ksamil en Albanie" loading="lazy" />
+              <span class="dest-code">ESCALE 01 • ALB • 2026</span>
+            </div>
+            <div class="dest-body">
+              <div class="dest-top">
+                <h3>Albanie</h3>
+                <span class="dest-count" id="count-albanie">40 souvenirs</span>
+              </div>
+              <p>Lac Komani, rivière Shala, ruelles blanches de Berat et couchers de soleil dorés sur la mer.</p>
+              <span class="dest-link">Ouvrir l’album →</span>
+            </div>
+          </article>
+
+          <article class="dest-card" data-nav="majorque" tabindex="0" role="button">
+            <div class="dest-cover">
+              <img src="media/majorque/majorque-06.jpg" alt="Escapade sous le soleil de Majorque en 2024" loading="lazy" />
+              <span class="dest-code">ESCALE 02 • PMI • 2024 – 2025</span>
+            </div>
+            <div class="dest-body">
+              <div class="dest-top">
+                <h3>Majorque</h3>
+                <span class="dest-count" id="count-majorque">81 souvenirs</span>
+              </div>
+              <p>Criques turquoise, villages en pierre dorée et soirées d’été aux Baléares en 2024 et 2025.</p>
+              <span class="dest-link">Ouvrir l’album →</span>
+            </div>
+          </article>
+
+          <article class="dest-card" data-nav="paris" tabindex="0" role="button">
+            <div class="dest-cover">
+              <img src="media/paris/paris-09.jpg" alt="Tour Eiffel illuminée la nuit à Paris" loading="lazy" />
+              <span class="dest-code">ESCALE 03 • PAR • 2026</span>
+            </div>
+            <div class="dest-body">
+              <div class="dest-top">
+                <h3>Paris</h3>
+                <span class="dest-count" id="count-paris">18 souvenirs</span>
+              </div>
+              <p>La Tour Eiffel scintillante, Montmartre, le Louvre, Bouillon Chartier et la magie des lumières de Noël.</p>
+              <span class="dest-link">Ouvrir l’album →</span>
+            </div>
+          </article>
+
+          <article class="dest-card" data-nav="lifestyle" tabindex="0" role="button">
+            <div class="dest-cover">
+              <img src="media/lifestyle/lifestyle-10.jpg" alt="Instants du quotidien et escapades à deux" loading="lazy" />
+              <span class="dest-code">CHAPITRE 04 • LIFE</span>
+            </div>
+            <div class="dest-body">
+              <div class="dest-top">
+                <h3>Lifestyle</h3>
+                <span class="dest-count" id="count-lifestyle">42 instants</span>
+              </div>
+              <p>Nos sorties spontanées, nos fous rires devant le miroir, nos bonnes adresses et tous nos petits bonheurs.</p>
+              <span class="dest-link">Découvrir →</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Sélection Coups de Cœur -->
+        <div class="section-head section-head-spaced">
+          <span class="eyebrow">COUPS DE CŒUR</span>
+          <h2>Quelques instants gravés</h2>
+          <p>Clique sur une photo pour l’agrandir en plein écran.</p>
+        </div>
+
+        <div class="gallery-grid gallery-featured" id="featuredGrid"></div>
+
+        <!-- Carte postale romantique -->
+        <aside class="love-postcard">
+          <div class="postcard-stamp" aria-hidden="true">♥<br />POSTE<br />AMOUR</div>
+          <p class="postcard-script">Pour tous les kilomètres qu’il nous reste à parcourir…</p>
+          <p class="postcard-text">
+            Qu’importe la destination sur la carte, ce sont tes sourires, nos discussions sur la route et nos fous rires improvisés qui rendent chaque endroit inoubliable. Vivement la suite de l’aventure.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== INTERFACE 2 : ALBANIE ==================== -->
+    <section class="view" id="view-albanie" data-view="albanie">
+      <div class="container">
+        <div class="destination-banner">
+          <div class="passport-badge">
+            <span>✈ PASSEPORT • ESCALE 01</span>
+            <span class="sep">•</span>
+            <span>ALBANIE (ALB) • 2026</span>
+          </div>
+          <h1>Albanie</h1>
+          <p class="banner-lead">
+            Des eaux cristallines du lac Komani et de la rivière Shala aux ruelles historiques de Berat, jusqu’aux couchers de soleil inoubliables face à la mer à Saranda et Ksamil.
+          </p>
+          <div class="filter-bar" data-filter-for="albanie">
+            <button class="filter-btn active" data-filter="all">Tout (<span class="cnt-all">40</span>)</button>
+            <button class="filter-btn" data-filter="image">Photos (<span class="cnt-img">35</span>)</button>
+            <button class="filter-btn" data-filter="video">Vidéos (<span class="cnt-vid">5</span>)</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="grid-albanie"></div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERFACE 3 : MAJORQUE ==================== -->
+    <section class="view" id="view-majorque" data-view="majorque">
+      <div class="container">
+        <div class="destination-banner">
+          <div class="passport-badge">
+            <span>✈ PASSEPORT • ESCALE 02</span>
+            <span class="sep">•</span>
+            <span>MAJORQUE (PMI) • 2024 – 2025</span>
+          </div>
+          <h1>Majorque</h1>
+          <p class="banner-lead">
+            Nos escapades méditerranéennes de 2024 et 2025 entre criques translucides, couchers de soleil sur la Serra de Tramuntana, Palma Aquarium et balades main dans la main.
+          </p>
+          <div class="filter-bar" data-filter-for="majorque" id="filterBarMajorque" hidden>
+            <button class="filter-btn active" data-filter="all">Tout (<span class="cnt-all">0</span>)</button>
+            <button class="filter-btn" data-filter="image">Photos (<span class="cnt-img">0</span>)</button>
+            <button class="filter-btn" data-filter="video">Vidéos (<span class="cnt-vid">0</span>)</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="grid-majorque"></div>
+
+        <div class="coming-soon-card" id="majorqueEmptyState">
+          <div class="coming-stamp">ALBUM 2024 • PMI</div>
+          <p class="coming-script">Nos souvenirs de Majorque 2024 arrivent ici…</p>
+          <h3>L’album Majorque (2024) est prêt à accueillir nos photos</h3>
+          <p>
+            Chaque photo ajoutée dans la famille <strong>Majorque</strong> est automatiquement classée ici ainsi que dans l’onglet <strong>Années → 2024</strong>.
+          </p>
+          <div class="empty-frames" aria-hidden="true">
+            <div class="empty-polaroid">
+              <span>Cala &amp; Mer Turquoise</span>
+            </div>
+            <div class="empty-polaroid">
+              <span>Coucher de soleil à Palma</span>
+            </div>
+            <div class="empty-polaroid">
+              <span>Nous deux au soleil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERFACE 4 : PARIS ==================== -->
+    <section class="view" id="view-paris" data-view="paris">
+      <div class="container">
+        <div class="destination-banner">
+          <div class="passport-badge">
+            <span>✈ PASSEPORT • ESCALE 03</span>
+            <span class="sep">•</span>
+            <span>PARIS (PAR) • 2026</span>
+          </div>
+          <h1>Paris</h1>
+          <p class="banner-lead">
+            La Ville Lumière en hiver : la Tour Eiffel étincelante dans la nuit, Montmartre et le Sacré-Cœur, les salons dorés du Louvre, Notre-Dame, dîner chez Chartier et les illuminations féeriques de Noël.
+          </p>
+          <div class="filter-bar" data-filter-for="paris">
+            <button class="filter-btn active" data-filter="all">Tout (<span class="cnt-all">18</span>)</button>
+            <button class="filter-btn" data-filter="image">Photos (<span class="cnt-img">16</span>)</button>
+            <button class="filter-btn" data-filter="video">Vidéos (<span class="cnt-vid">2</span>)</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="grid-paris"></div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERFACE 5 : LIFESTYLE ==================== -->
+    <section class="view" id="view-lifestyle" data-view="lifestyle">
+      <div class="container">
+        <div class="destination-banner">
+          <div class="passport-badge">
+            <span>♥ CHAPITRE 04 • AU QUOTIDIEN</span>
+            <span class="sep">•</span>
+            <span>LIFESTYLE</span>
+          </div>
+          <h1>Lifestyle</h1>
+          <p class="banner-lead">
+            Parce que les plus beaux voyages sont aussi ceux du quotidien : nos virées shopping, nos bonnes tables, nos selfies improvisés et tous nos moments simples à deux.
+          </p>
+          <div class="filter-bar" data-filter-for="lifestyle">
+            <button class="filter-btn active" data-filter="all">Tout (<span class="cnt-all">42</span>)</button>
+            <button class="filter-btn" data-filter="image">Photos (<span class="cnt-img">40</span>)</button>
+            <button class="filter-btn" data-filter="video">Vidéos (<span class="cnt-vid">2</span>)</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="grid-lifestyle"></div>
+
+        <div class="lifestyle-note">
+          <span class="note-heart">♥</span>
+          <p>
+            <strong>Un album qui grandit avec nous :</strong> chaque photo ajoutée ici est automatiquement classée dans l’année correspondante dans l’onglet <strong>Années</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERFACE 6 : ANNÉES ==================== -->
+    <section class="view" id="view-annees" data-view="annees">
+      <div class="container">
+        <div class="destination-banner">
+          <div class="passport-badge">
+            <span>🗓 CHRONOLOGIE • SOUVENIRS PAR ANNÉE</span>
+            <span class="sep">•</span>
+            <span>NOTRE HISTOIRE</span>
+          </div>
+          <h1>Nos Années</h1>
+          <p class="banner-lead">
+            Retrouve tous nos souvenirs classés d’année en année : chaque photo ajoutée dans une destination (Albanie, Majorque, Paris, Lifestyle) apparaît automatiquement dans son année correspondante.
+          </p>
+
+          <div class="years-controls">
+            <div class="filter-bar" id="yearFilterBar" aria-label="Filtrer par année"></div>
+            <div class="filter-bar filter-bar-sub" id="yearTypeFilterBar" aria-label="Filtrer par type de média">
+              <button class="filter-btn active" data-media-type="all">Tout</button>
+              <button class="filter-btn" data-media-type="image">Photos</button>
+              <button class="filter-btn" data-media-type="video">Vidéos</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="grid-annees"></div>
+
+        <div class="coming-soon-card" id="yearEmptyState" hidden>
+          <div class="coming-stamp" id="yearEmptyStamp">ARCHIVES • 2024</div>
+          <p class="coming-script" id="yearEmptyScript">Bientôt les souvenirs de 2024 ici…</p>
+          <h3 id="yearEmptyTitle">Aucun souvenir enregistré pour cette année pour le moment</h3>
+          <p id="yearEmptyDesc">
+            L’année 2024 correspond notamment à notre album <strong>Majorque</strong> : dès que les photos seront ajoutées, elles s’afficheront automatiquement ici.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-script">Notre Vie</p>
+      <p class="footer-sub">Albanie • Majorque • Paris • Lifestyle • Années — Fait avec amour ♥</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox plein écran pour les photos -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse photo" hidden>
+    <button class="lb-close" id="lbClose" aria-label="Fermer">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Photo précédente">‹</button>
+    <div class="lb-stage">
+      <img id="lbImage" src="" alt="" />
+      <div class="lb-caption">
+        <span class="lb-location" id="lbLocation"></span>
+        <h3 id="lbTitle"></h3>
+        <span class="lb-counter" id="lbCounter"></span>
+      </div>
+    </div>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Photo suivante">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
