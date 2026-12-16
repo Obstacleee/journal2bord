@@ -2,8 +2,19 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Notre Vie — Carnet Intime à Deux</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Journal2Bord — Carnet Intime à Deux</title>
+
+  <!-- Configuration Application Mobile (iPhone iOS & Android) -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#8c3853" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Journal2Bord" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-512.png" />
+  <link rel="icon" type="image/png" href="icon-512.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -18,10 +29,16 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#accueil" class="brand" data-nav="accueil" aria-label="Accueil Notre Vie">
-        <span class="brand-icon" aria-hidden="true">✈</span>
+      <a href="#accueil" class="brand" data-nav="accueil" aria-label="Accueil Journal2Bord">
+        <img
+          src="icon-512.png"
+          alt="Logo Journal2Bord"
+          class="brand-logo-img"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+        />
+        <span class="brand-icon" aria-hidden="true" style="display:none;">✈</span>
         <span class="brand-text">
-          <span class="brand-script">Notre Vie</span>
+          <span class="brand-script">Journal2Bord</span>
           <span class="brand-sub">CARNET INTIME À DEUX</span>
         </span>
       </a>
@@ -51,7 +68,7 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <div class="passport-badge">
-              <span>♥ NOTRE VIE</span>
+              <span>♥ JOURNAL2BORD</span>
               <span class="sep">•</span>
               <span>NOUS DEUX</span>
             </div>
@@ -73,23 +90,15 @@
           <div class="hero-visual">
             <div class="polaroid-stack">
               <div class="stamp-seal" aria-hidden="true">
-                <span>CARNET OFFICIEL</span>
+                <span>JOURNAL2BORD</span>
                 <strong>NOUS DEUX</strong>
                 <span>♥ DEPUIS 2024 ♥</span>
               </div>
               <figure class="polaroid polaroid-main">
                 <img src="media/accueil/hero.jpg" alt="Coucher de soleil face à la mer en Albanie" />
-                <figcaption>
-                  <span class="polaroid-script">Coucher de soleil à deux</span>
-                  <span class="polaroid-tag">ALB • 2026</span>
-                </figcaption>
               </figure>
               <figure class="polaroid polaroid-secondary">
                 <img src="media/accueil/souvenir-paris.jpg" alt="Selfie devant la Tour Eiffel à Paris" />
-                <figcaption>
-                  <span class="polaroid-script">Sous la Tour Eiffel</span>
-                  <span class="polaroid-tag">PAR • 2026</span>
-                </figcaption>
               </figure>
             </div>
           </div>
@@ -247,7 +256,7 @@
       </div>
     </section>
 
-    <!-- ==================== ANNÉES (SÉLECTION OBLIGATOIRE ANNÉE PAR ANNÉE) ==================== -->
+    <!-- ==================== ANNÉES ==================== -->
     <section class="view" id="view-annees" data-view="annees">
       <div class="container">
         <div class="destination-banner">
@@ -258,10 +267,8 @@
           </p>
         </div>
 
-        <!-- Étape 1 : Choix obligatoire d'une année -->
         <div class="year-picker-grid" id="yearPickerGrid"></div>
 
-        <!-- Étape 2 : Contenu de l'année sélectionnée (page par page, sans défilement global) -->
         <div class="year-workspace" id="yearWorkspace" hidden>
           <div class="year-workspace-bar">
             <button type="button" class="btn btn-secondary btn-sm" id="backToYearsBtn">← Changer d’année</button>
@@ -299,14 +306,14 @@
       </div>
     </section>
 
-    <!-- ==================== PROCHAINS VOYAGES (GLOBE 3D TARBES -> THAÏLANDE) ==================== -->
+    <!-- ==================== PROCHAINS VOYAGES (GLOBE 3D MANUEL) ==================== -->
     <section class="view" id="view-voyages" data-view="voyages">
       <div class="container">
         <div class="destination-banner">
           <div class="passport-badge"><span>🌍 PROCHAINE ESCALE • EN PRÉPARATION</span><span class="sep">•</span><span>TARBES → THAÏLANDE</span></div>
           <h1>Prochains Voyages</h1>
           <p class="banner-lead">
-            Notre prochaine grande aventure décolle bientôt de <strong>Tarbes (France)</strong> direction la <strong>Thaïlande</strong>. Fais tourner le globe pour suivre notre itinéraire !
+            Notre prochaine grande aventure décolle bientôt de <strong>Tarbes (France)</strong> direction la <strong>Thaïlande</strong>. Glisse ton doigt ou ta souris sur le globe pour le faire tourner !
           </p>
         </div>
 
@@ -325,7 +332,6 @@
           </div>
         </div>
 
-        <!-- Gros logo de téléchargement esthétique + Prochainement -->
         <div class="upcoming-download-box">
           <button type="button" class="download-emblem" id="upcomingDownloadBtn" aria-label="Album Thaïlande prochainement téléchargeable">
             <span class="download-ring"></span>
@@ -345,20 +351,18 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-script">Notre Vie</p>
+      <p class="footer-script">Journal2Bord</p>
       <p class="footer-sub">Albanie • Majorque • Paris • Lifestyle • Années • Prochains voyages — Fait avec amour ♥</p>
     </div>
   </footer>
 
-  <!-- Lightbox plein écran -->
+  <!-- Lightbox plein écran sans commentaire -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse photo" hidden>
     <button class="lb-close" id="lbClose" aria-label="Fermer">✕</button>
     <button class="lb-nav lb-prev" id="lbPrev" aria-label="Photo précédente">‹</button>
     <div class="lb-stage">
       <img id="lbImage" src="" alt="" />
       <div class="lb-caption">
-        <span class="lb-location" id="lbLocation"></span>
-        <h3 id="lbTitle"></h3>
         <span class="lb-counter" id="lbCounter"></span>
       </div>
     </div>
