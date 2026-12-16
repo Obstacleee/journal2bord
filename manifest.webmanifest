@@ -1,0 +1,25 @@
+{
+  "name": "Journal2Bord",
+  "short_name": "Journal2Bord",
+  "description": "Notre carnet intime et nos voyages à deux",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffdfb",
+  "theme_color": "#8c3853",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
