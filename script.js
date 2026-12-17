@@ -42,7 +42,7 @@ const MEMORIES = [
   { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-16.jpg', location: 'Saranda, Albanie', title: 'Fin d’après-midi sous les parasols', featured: false },
   { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-17.jpg', location: 'Saranda, Albanie', title: 'Ciel pastel sur la baie', featured: false },
   { category: 'albanie', year: 2026, type: 'video', src: 'media/albanie/video-02.mp4', poster: 'media/albanie/poster-02.jpg', mime: 'video/mp4', location: 'Riviera Albanaise', title: 'Déjeuner et détente au soleil', featured: false },
-  { category: 'albanie', year: 2026, type: 'video', src: 'media/albanie/video-03.mov', poster: 'media/albanie/poster-03.jpg', mime: 'video/quicktime', location: 'Saranda, Albanie', title: 'Coucher de soleil depuis la plage', featured: false },
+  { category: 'albanie', year: 2026, type: 'video', src: 'media/albanie/video-03.mp4', poster: 'media/albanie/poster-03.jpg', mime: 'video/mp4', location: 'Saranda, Albanie', title: 'Coucher de soleil depuis la plage', featured: false },
   { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-18.jpg', location: 'Rivière Shala, Albanie', title: 'Entre galets blancs et falaises vertes', featured: false },
   { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-19.jpg', location: 'Rivière Shala, Albanie', title: 'L’eau translucide de Shala', featured: false },
   { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-20.jpg', location: 'Lac Komani, Albanie', title: 'Selfie à deux sur le bateau', featured: true },
@@ -51,7 +51,7 @@ const MEMORIES = [
   { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-23.jpg', location: 'Lac Komani, Albanie', title: 'Sillage blanc sur le lac', featured: false },
   { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-24.jpg', location: 'Saranda, Albanie', title: 'Soirée sur la terrasse illuminée', featured: false },
   { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-25.jpg', location: 'Ksamil, Albanie', title: 'Les parasols face aux îlots de Ksamil', featured: false },
-  { category: 'albanie', year: 2026, type: 'video', src: 'media/albanie/video-04.mov', poster: 'media/albanie/poster-04.jpg', mime: 'video/quicktime', location: 'Lac Komani, Albanie', title: 'Au fil des gorges du lac Komani', featured: false },
+  { category: 'albanie', year: 2026, type: 'video', src: 'media/albanie/video-04.mp4', poster: 'media/albanie/poster-04.jpg', mime: 'video/mp4', location: 'Lac Komani, Albanie', title: 'Au fil des gorges du lac Komani', featured: false },
   { category: 'albanie', year: 2026, type: 'video', src: 'media/albanie/video-05.mp4', poster: 'media/albanie/poster-05.jpg', mime: 'video/mp4', location: 'Albanie', title: 'Escapade sous le soleil d’Albanie', featured: false },
   { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-26.jpg', location: 'Ksamil, Albanie', title: 'Les pieds dans le sable face au lagon', featured: false },
   { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-27.jpg', location: 'Lekursi, Saranda', title: 'Selfie à l’heure bleue', featured: false },
@@ -82,7 +82,7 @@ const MEMORIES = [
   { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-03.mp4', poster: 'media/majorque/poster-03.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'Instant de vacances sous le soleil', featured: false },
   { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-04.mp4', poster: 'media/majorque/poster-04.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'Balade estivale à Majorque', featured: false },
   { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-05.mp4', poster: 'media/majorque/poster-05.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'Souvenir vivant des Baléares', featured: false },
-  { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-06.mov', poster: 'media/majorque/poster-06.jpg', mime: 'video/quicktime', location: 'Majorque, Baléares', title: 'Balade sous la pluie d’été', featured: false },
+  { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-06.mp4', poster: 'media/majorque/poster-06.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'Balade sous la pluie d’été', featured: false },
   { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-07.mp4', poster: 'media/majorque/poster-07.jpg', mime: 'video/mp4', location: 'Palma Aquarium, Majorque', title: 'Face aux requins et raies dans le grand bassin', featured: false },
   { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-08.mp4', poster: 'media/majorque/poster-08.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'Regard malicieux au soleil', featured: false },
 
@@ -95,7 +95,7 @@ const MEMORIES = [
   { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-57.jpg', location: 'Majorque, Baléares', title: 'Paella généreuse en bord de mer', featured: false },
   { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-58.jpg', location: 'Palma de Majorque', title: 'Balade devant la cathédrale de Palma', featured: true },
   { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-59.jpg', location: 'Cala de Majorque', title: 'Vagues turquoise entre les falaises', featured: false },
-  { category: 'majorque', year: 2025, type: 'video', src: 'media/majorque/video-01.mov', poster: 'media/majorque/poster-01.jpg', mime: 'video/quicktime', location: 'Majorque, Baléares', title: 'En mer sous le soleil des Baléares', featured: false },
+  { category: 'majorque', year: 2025, type: 'video', src: 'media/majorque/video-01.mp4', poster: 'media/majorque/poster-01.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'En mer sous le soleil des Baléares', featured: false },
   { category: 'majorque', year: 2025, type: 'video', src: 'media/majorque/video-02.mp4', poster: 'media/majorque/poster-02.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'Ambiance d’été à Majorque', featured: false },
 
   // ==================== PARIS — 2026 ====================
@@ -108,7 +108,7 @@ const MEMORIES = [
   { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-07.jpg', location: 'Toits de Paris', title: 'Vue panoramique sur Paris et le Panthéon', featured: false },
   { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-08.jpg', location: 'Champ-de-Mars, Paris', title: 'Fou rire au pied de la Tour Eiffel', featured: true },
   { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-09.jpg', location: 'Tour Eiffel, Paris', title: 'La Dame de Fer scintillante d’or', featured: false },
-  { category: 'paris', year: 2026, type: 'video', src: 'media/paris/video-01.mov', poster: 'media/paris/poster-01.jpg', mime: 'video/quicktime', location: 'Paris', title: 'Les façades illuminées de Noël', featured: false },
+  { category: 'paris', year: 2026, type: 'video', src: 'media/paris/video-01.mp4', poster: 'media/paris/poster-01.jpg', mime: 'video/mp4', location: 'Paris', title: 'Les façades illuminées de Noël', featured: false },
   { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-10.jpg', location: 'Jardin des Tuileries, Paris', title: 'Ambiance fête foraine et magie de Noël', featured: false },
   { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-11.jpg', location: 'Bouillon Chartier, Paris', title: 'Dîner convivial chez Chartier', featured: false },
   { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-12.jpg', location: 'Paris', title: 'Session shopping et grimaces devant le miroir', featured: false },
@@ -116,7 +116,7 @@ const MEMORIES = [
   { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-14.jpg', location: 'Paris', title: 'Selfie complice en balade', featured: false },
   { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-15.jpg', location: 'Champ-de-Mars, Paris', title: 'Soirée devant la Tour Eiffel illuminée', featured: false },
   { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-16.jpg', location: 'Paris', title: 'Sapins et grands rubans rouges de Noël', featured: false },
-  { category: 'paris', year: 2026, type: 'video', src: 'media/paris/video-02.mov', poster: 'media/paris/poster-02.jpg', mime: 'video/quicktime', location: 'Tour Eiffel, Paris', title: 'Balade nocturne près de la Tour Eiffel', featured: false },
+  { category: 'paris', year: 2026, type: 'video', src: 'media/paris/video-02.mp4', poster: 'media/paris/poster-02.jpg', mime: 'video/mp4', location: 'Tour Eiffel, Paris', title: 'Balade nocturne près de la Tour Eiffel', featured: false },
 
   // ==================== LIFESTYLE — 2026 ====================
   { category: 'lifestyle', year: 2026, type: 'image', src: 'media/paris/paris-14.jpg', location: 'Moments à deux', title: 'Sourires spontanés', featured: false },
