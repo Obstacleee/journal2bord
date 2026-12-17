@@ -11,6 +11,6 @@ Site vitrine romantique conçu pour rassembler vos photos et vidéos par destina
 ## 2. Classement automatique par Famille et par Année
 Dans `script.js`, chaque souvenir est classé automatiquement par destination et par année (`2026`, `2025`, `2024`) :
 - **Albanie** → `2026` (35 photos + 5 vidéos)
-- **Majorque** → `2024` (73 photos + 6 vidéos) & `2025` (8 photos + 2 vidéos)
+- **Majorque** → `2024` (14 photos + 6 vidéos) & `2025` (8 photos + 2 vidéos)
 - **Paris** → `2026` (16 photos + 2 vidéos)
 - **Lifestyle** → `2026` (40 photos + 2 vidéos)
