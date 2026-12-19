@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Journal2Bord — Ajouter des souvenirs</title>
+  <meta name="theme-color" content="#8c3853" />
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Retour au site">
+        <img src="icon-512.png" alt="" class="brand-logo-img" />
+        <span class="brand-text">
+          <span class="brand-script">Journal2Bord</span>
+          <span class="brand-sub">ESPACE SOUVENIRS</span>
+        </span>
+      </a>
+      <div class="admin-header-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm">← Voir le site</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="logoutBtn" hidden>Se déconnecter</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <div class="admin-notice admin-notice-error" id="configWarning" hidden>
+      Supabase n’est pas configuré : renseigne <code>supabaseUrl</code> et <code>supabaseAnonKey</code>
+      dans <code>config.js</code> (ou les secrets GitHub pour le déploiement automatique).
+    </div>
+
+    <!-- ==================== CONNEXION ==================== -->
+    <section class="admin-card" id="loginCard" hidden>
+      <h1>Connexion</h1>
+      <p class="admin-muted">Seuls nous deux pouvons ajouter des souvenirs.</p>
+      <form id="loginForm" class="admin-form">
+        <label>E-mail
+          <input type="email" name="email" autocomplete="username" required />
+        </label>
+        <label>Mot de passe
+          <input type="password" name="password" autocomplete="current-password" required />
+        </label>
+        <button type="submit" class="btn btn-primary">Se connecter</button>
+        <p class="admin-status" id="loginStatus" role="status"></p>
+      </form>
+    </section>
+
+    <div class="admin-notice admin-notice-error" id="notAdminWarning" hidden>
+      Ce compte est connecté mais n’est pas encore administrateur. Ajoute-le dans la table
+      <code>admins</code> (voir LISEZ-MOI.md, étape « Créer vos comptes »).
+    </div>
+
+    <div id="adminArea" hidden>
+      <!-- ==================== AJOUT ==================== -->
+      <section class="admin-card">
+        <h1>Ajouter des photos &amp; vidéos</h1>
+        <form id="uploadForm" class="admin-form admin-grid">
+          <label class="admin-span-2 admin-drop" id="dropZone">
+            <input type="file" name="files" id="fileInput" accept="image/*,video/*" multiple required />
+            <span class="admin-drop-title">📷 Choisir ou glisser des fichiers</span>
+            <span class="admin-muted" id="fileSummary">Photos et vidéos (MP4 conseillé, 50 Mo max par vidéo)</span>
+          </label>
+
+          <label>Album
+            <select name="category" required>
+              <option value="albanie">Albanie</option>
+              <option value="majorque">Majorque</option>
+              <option value="paris">Paris</option>
+              <option value="lifestyle" selected>Lifestyle</option>
+            </select>
+          </label>
+          <label>Année
+            <input type="number" name="year" min="1990" max="2100" required />
+          </label>
+          <label>Lieu
+            <input type="text" name="location" placeholder="Ex. Saranda, Albanie" />
+          </label>
+          <label>Titre
+            <input type="text" name="title" placeholder="Ex. Coucher de soleil face à la mer" />
+          </label>
+          <label class="admin-check admin-span-2">
+            <input type="checkbox" name="featured" /> Mettre en « Coup de cœur » sur l’accueil
+          </label>
+
+          <div class="admin-span-2 admin-actions">
+            <button type="submit" class="btn btn-primary" id="uploadBtn">Envoyer</button>
+            <progress id="uploadProgress" max="100" value="0" hidden></progress>
+          </div>
+          <p class="admin-status admin-span-2" id="uploadStatus" role="status"></p>
+        </form>
+      </section>
+
+      <!-- ==================== IMAGES DU SITE ==================== -->
+      <section class="admin-card">
+        <h2>Images de l’accueil &amp; couvertures</h2>
+        <form id="slotForm" class="admin-form admin-grid">
+          <label>Emplacement
+            <select name="slot" required>
+              <option value="hero">Accueil — grande photo</option>
+              <option value="hero_secondary">Accueil — petite photo</option>
+              <option value="cover_albanie">Couverture Albanie</option>
+              <option value="cover_majorque">Couverture Majorque</option>
+              <option value="cover_paris">Couverture Paris</option>
+              <option value="cover_lifestyle">Couverture Lifestyle</option>
+            </select>
+          </label>
+          <label>Photo
+            <input type="file" name="file" accept="image/*" required />
+          </label>
+          <div class="admin-span-2 admin-actions">
+            <button type="submit" class="btn btn-primary">Remplacer l’image</button>
+          </div>
+          <p class="admin-status admin-span-2" id="slotStatus" role="status"></p>
+        </form>
+      </section>
+
+      <!-- ==================== GESTION ==================== -->
+      <section class="admin-card">
+        <div class="admin-list-head">
+          <h2>Nos souvenirs</h2>
+          <select id="listFilter" aria-label="Filtrer par album">
+            <option value="all">Tous les albums</option>
+            <option value="albanie">Albanie</option>
+            <option value="majorque">Majorque</option>
+            <option value="paris">Paris</option>
+            <option value="lifestyle">Lifestyle</option>
+          </select>
+        </div>
+        <p class="admin-status" id="listStatus" role="status"></p>
+        <div class="admin-list" id="memoryList"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# À lancer UNE FOIS à la main (onglet Actions > "Importer les médias dans Supabase" > Run workflow)
+# pour transférer les photos/vidéos du dossier media/ vers Supabase Storage.
+name: Importer les médias dans Supabase
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Remplacer les souvenirs déjà présents dans la base"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Importer
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/migrate-media.mjs ${{ inputs.force && '--force' || '' }}

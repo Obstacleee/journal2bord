@@ -1,0 +1,16 @@
+{
+  "name": "journal2bord",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "migrate:media": "node scripts/migrate-media.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "npx --yes serve _site"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

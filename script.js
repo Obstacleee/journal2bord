@@ -19,149 +19,85 @@ const BASE_YEARS = [2026, 2025, 2024];
 const YEAR_PAGE_SIZE = 6;
 
 /* =========================================================
-   BASE DE DONNÉES DES SOUVENIRS
+   BASE DE DONNÉES DES SOUVENIRS (Supabase)
+   Les souvenirs sont chargés dynamiquement depuis la table
+   "memories" de Supabase. Sans configuration, on retombe sur
+   data/seed.json (ancien fonctionnement avec le dossier media/).
    ========================================================= */
-const MEMORIES = [
-  // ==================== ALBANIE — 2026 ====================
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-01.jpg', location: 'Lac Komani & Rivière Shala', title: 'Navigation sur les eaux turquoise', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-02.jpg', location: 'Saranda, Albanie', title: 'Coucher de soleil enlacés face à la mer', featured: true },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-03.jpg', location: 'Saranda, Albanie', title: 'Fou rire à l’heure dorée', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-04.jpg', location: 'Riviera Albanaise', title: 'Ambiance d’été en soirée', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-05.jpg', location: 'Lekursi, Saranda', title: 'Capturer l’horizon doré', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-06.jpg', location: 'Albanie', title: 'Prêts pour sortir', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-07.jpg', location: 'Lekursi, Saranda', title: 'Face au crépuscule sur la baie', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-08.jpg', location: 'Riviera Albanaise', title: 'Sourire radieux au bord de la mer', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-09.jpg', location: 'Route côtière, Albanie', title: 'Road trip sous le soleil', featured: false },
-  { category: 'albanie', year: 2026, type: 'video', src: 'media/albanie/video-01.mp4', poster: 'media/albanie/poster-01.jpg', mime: 'video/mp4', location: 'Riviera Albanaise', title: 'Plongeon dans l’eau cristalline', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-10.jpg', location: 'Tirana, Albanie', title: 'La grande mosquée Namazgah', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-11.jpg', location: 'Albanie', title: 'Pause gourmande', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-12.jpg', location: 'Berat, Albanie', title: 'Sous le soleil de Berat', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-13.jpg', location: 'Berat, Albanie', title: 'La ville aux mille fenêtres', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-14.jpg', location: 'Berat, Albanie', title: 'Ruelles pavées et pierres anciennes', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-15.jpg', location: 'Berat, Albanie', title: 'Panorama sur les toits et montagnes', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-16.jpg', location: 'Saranda, Albanie', title: 'Fin d’après-midi sous les parasols', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-17.jpg', location: 'Saranda, Albanie', title: 'Ciel pastel sur la baie', featured: false },
-  { category: 'albanie', year: 2026, type: 'video', src: 'media/albanie/video-02.mp4', poster: 'media/albanie/poster-02.jpg', mime: 'video/mp4', location: 'Riviera Albanaise', title: 'Déjeuner et détente au soleil', featured: false },
-  { category: 'albanie', year: 2026, type: 'video', src: 'media/albanie/video-03.mp4', poster: 'media/albanie/poster-03.jpg', mime: 'video/mp4', location: 'Saranda, Albanie', title: 'Coucher de soleil depuis la plage', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-18.jpg', location: 'Rivière Shala, Albanie', title: 'Entre galets blancs et falaises vertes', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-19.jpg', location: 'Rivière Shala, Albanie', title: 'L’eau translucide de Shala', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-20.jpg', location: 'Lac Komani, Albanie', title: 'Selfie à deux sur le bateau', featured: true },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-21.jpg', location: 'Lac Komani, Albanie', title: 'Traversée au cœur des montagnes', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-22.jpg', location: 'Lac Komani, Albanie', title: 'Reflets émeraude', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-23.jpg', location: 'Lac Komani, Albanie', title: 'Sillage blanc sur le lac', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-24.jpg', location: 'Saranda, Albanie', title: 'Soirée sur la terrasse illuminée', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-25.jpg', location: 'Ksamil, Albanie', title: 'Les parasols face aux îlots de Ksamil', featured: false },
-  { category: 'albanie', year: 2026, type: 'video', src: 'media/albanie/video-04.mp4', poster: 'media/albanie/poster-04.jpg', mime: 'video/mp4', location: 'Lac Komani, Albanie', title: 'Au fil des gorges du lac Komani', featured: false },
-  { category: 'albanie', year: 2026, type: 'video', src: 'media/albanie/video-05.mp4', poster: 'media/albanie/poster-05.jpg', mime: 'video/mp4', location: 'Albanie', title: 'Escapade sous le soleil d’Albanie', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-26.jpg', location: 'Ksamil, Albanie', title: 'Les pieds dans le sable face au lagon', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-27.jpg', location: 'Lekursi, Saranda', title: 'Selfie à l’heure bleue', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-28.jpg', location: 'Lekursi, Saranda', title: 'Tendresse au coucher du soleil', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-29.jpg', location: 'Lekursi, Saranda', title: 'Panorama sur la baie au crépuscule', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-30.jpg', location: 'Lekursi, Saranda', title: 'Un baiser face à l’horizon doré', featured: true },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-31.jpg', location: 'Lekursi, Saranda', title: 'Complicité et éclats de rire', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-32.jpg', location: 'Albanie', title: 'Nuage embrasé au-dessus de la vallée', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-33.jpg', location: 'Lekursi, Saranda', title: 'Sourires devant le ciel rose', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-34.jpg', location: 'Albanie', title: 'Selfie miroir avant la soirée', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-35.jpg', location: 'Syri i Kaltër (Blue Eye)', title: 'Devant la source turquoise du Blue Eye', featured: false },
+let MEMORIES = [];
+let SITE_IMAGES = {};
 
-  // ==================== MAJORQUE — 2024 ====================
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-60.jpg', location: 'Majorque, Baléares', title: 'Pause fraîcheur devant la glace', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-61.jpg', location: 'Cala de Majorque', title: 'Eaux cristallines au creux des rochers', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-62.jpg', location: 'Majorque, Baléares', title: 'Selfie complice au soleil', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-63.jpg', location: 'Majorque, Baléares', title: 'Petit-déjeuner gourmand en terrasse', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-64.jpg', location: 'Majorque, Baléares', title: 'Baiser romantique sur le ponton', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-65.jpg', location: 'Majorque, Baléares', title: 'Selfie lumineux au port', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-66.jpg', location: 'Majorque, Baléares', title: 'Enlacés au bord de l’eau', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-67.jpg', location: 'Cala Figuera, Majorque', title: 'Enlacés sur le quai face aux barques', featured: true },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-68.jpg', location: 'Palma, Majorque', title: 'Petite sieste dans le bus sous les palmiers', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-69.jpg', location: 'Majorque, Baléares', title: 'Éclat de rire au restaurant italien', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-70.jpg', location: 'Palma Aquarium, Majorque', title: 'Séance cinéma 3D à deux', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-71.jpg', location: 'Majorque, Baléares', title: 'Prêts pour la soirée avant de sortir', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-72.jpg', location: 'Majorque, Baléares', title: 'Dîner face à la mer à l’heure bleue', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-73.jpg', location: 'Majorque, Baléares', title: 'Virée en scooter sous le soleil', featured: false },
-  { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-03.mp4', poster: 'media/majorque/poster-03.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'Instant de vacances sous le soleil', featured: false },
-  { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-04.mp4', poster: 'media/majorque/poster-04.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'Balade estivale à Majorque', featured: false },
-  { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-05.mp4', poster: 'media/majorque/poster-05.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'Souvenir vivant des Baléares', featured: false },
-  { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-06.mp4', poster: 'media/majorque/poster-06.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'Balade sous la pluie d’été', featured: false },
-  { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-07.mp4', poster: 'media/majorque/poster-07.jpg', mime: 'video/mp4', location: 'Palma Aquarium, Majorque', title: 'Face aux requins et raies dans le grand bassin', featured: false },
-  { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-08.mp4', poster: 'media/majorque/poster-08.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'Regard malicieux au soleil', featured: false },
+const APP_CONFIG = window.JOURNAL2BORD_CONFIG || {};
+const SUPABASE_URL = (APP_CONFIG.supabaseUrl || '').replace(/\/+$/, '');
+const SUPABASE_KEY = APP_CONFIG.supabaseAnonKey || '';
+const STORAGE_BUCKET = APP_CONFIG.storageBucket || 'memories';
+const USE_SUPABASE = Boolean(SUPABASE_URL && SUPABASE_KEY);
 
-  // ==================== MAJORQUE — 2025 ====================
-  { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-52.jpg', location: 'Majorque, Baléares', title: 'Selfie dans l’avion avant le décollage', featured: false },
-  { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-53.jpg', location: 'Majorque, Baléares', title: 'Dîner aux chandelles sous les palmiers', featured: false },
-  { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-54.jpg', location: 'Majorque, Baléares', title: 'Tapas et saveurs espagnoles à partager', featured: false },
-  { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-55.jpg', location: 'Majorque, Baléares', title: 'Crique sauvage et eaux bleu profond', featured: false },
-  { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-56.jpg', location: 'Majorque, Baléares', title: 'Les pieds dans le sable fin', featured: false },
-  { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-57.jpg', location: 'Majorque, Baléares', title: 'Paella généreuse en bord de mer', featured: false },
-  { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-58.jpg', location: 'Palma de Majorque', title: 'Balade devant la cathédrale de Palma', featured: true },
-  { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-59.jpg', location: 'Cala de Majorque', title: 'Vagues turquoise entre les falaises', featured: false },
-  { category: 'majorque', year: 2025, type: 'video', src: 'media/majorque/video-01.mp4', poster: 'media/majorque/poster-01.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'En mer sous le soleil des Baléares', featured: false },
-  { category: 'majorque', year: 2025, type: 'video', src: 'media/majorque/video-02.mp4', poster: 'media/majorque/poster-02.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'Ambiance d’été à Majorque', featured: false },
+function resolveMediaUrl(path) {
+  if (!path) return '';
+  if (/^(https?:|data:|blob:)/.test(path) || !USE_SUPABASE) return path;
+  const cleanPath = path.split('/').map(encodeURIComponent).join('/');
+  return `${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/${cleanPath}`;
+}
 
-  // ==================== PARIS — 2026 ====================
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-01.jpg', location: 'Montmartre, Paris', title: 'Le Sacré-Cœur illuminé la nuit', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-02.jpg', location: 'Musée du Louvre, Paris', title: 'Les grands salons dorés du Louvre', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-03.jpg', location: 'Montmartre, Paris', title: 'Terrasses parisiennes et lumières d’hiver', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-04.jpg', location: 'Pont sur la Seine, Paris', title: 'Selfie face à la Tour Eiffel', featured: true },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-05.jpg', location: 'Paris', title: 'Dîner italien chaleureux', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-06.jpg', location: 'Île de la Cité, Paris', title: 'Devant Notre-Dame de Paris', featured: true },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-07.jpg', location: 'Toits de Paris', title: 'Vue panoramique sur Paris et le Panthéon', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-08.jpg', location: 'Champ-de-Mars, Paris', title: 'Fou rire au pied de la Tour Eiffel', featured: true },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-09.jpg', location: 'Tour Eiffel, Paris', title: 'La Dame de Fer scintillante d’or', featured: false },
-  { category: 'paris', year: 2026, type: 'video', src: 'media/paris/video-01.mp4', poster: 'media/paris/poster-01.jpg', mime: 'video/mp4', location: 'Paris', title: 'Les façades illuminées de Noël', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-10.jpg', location: 'Jardin des Tuileries, Paris', title: 'Ambiance fête foraine et magie de Noël', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-11.jpg', location: 'Bouillon Chartier, Paris', title: 'Dîner convivial chez Chartier', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-12.jpg', location: 'Paris', title: 'Session shopping et grimaces devant le miroir', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-13.jpg', location: 'Paris', title: 'Essayage élégant en boutique', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-14.jpg', location: 'Paris', title: 'Selfie complice en balade', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-15.jpg', location: 'Champ-de-Mars, Paris', title: 'Soirée devant la Tour Eiffel illuminée', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-16.jpg', location: 'Paris', title: 'Sapins et grands rubans rouges de Noël', featured: false },
-  { category: 'paris', year: 2026, type: 'video', src: 'media/paris/video-02.mp4', poster: 'media/paris/poster-02.jpg', mime: 'video/mp4', location: 'Tour Eiffel, Paris', title: 'Balade nocturne près de la Tour Eiffel', featured: false },
+function toMemory(row) {
+  return {
+    id: row.id,
+    category: row.category,
+    year: row.year,
+    type: row.type,
+    src: resolveMediaUrl(row.media_path),
+    poster: row.poster_path ? resolveMediaUrl(row.poster_path) : null,
+    mime: row.type === 'video' ? 'video/mp4' : undefined,
+    location: row.location || '',
+    title: row.title || '',
+    featured: Boolean(row.featured)
+  };
+}
 
-  // ==================== LIFESTYLE — 2026 ====================
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/paris/paris-14.jpg', location: 'Moments à deux', title: 'Sourires spontanés', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/paris/paris-12.jpg', location: 'Virée shopping', title: 'Fous rires devant le miroir', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/albanie/albanie-34.jpg', location: 'Soirée à deux', title: 'Prêts pour sortir ensemble', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-01.jpg', location: 'Instants à deux', title: 'Complicité au quotidien', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-02.jpg', location: 'Moments partagés', title: 'Sourires et belle énergie', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-03.jpg', location: 'Escapade à deux', title: 'Parenthèse ensoleillée', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-04.jpg', location: 'Balade à deux', title: 'Douce lumière de fin de journée', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-05.jpg', location: 'Souvenir spontané', title: 'Instant complice pris sur le vif', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-06.jpg', location: 'Quotidien à deux', title: 'Petit bonheur simple', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-07.jpg', location: 'Sortie à deux', title: 'Regard complice', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-08.jpg', location: 'Ensemble', title: 'Moment gravé dans notre quotidien', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-09.jpg', location: 'Instants précieux', title: 'Belle journée à deux', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-10.jpg', location: 'Pic du Midi de Bigorre', title: 'Au-dessus de la mer de nuages', featured: true },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-11.jpg', location: 'Pyrénées', title: 'Panorama enneigé face aux sommets', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-12.jpg', location: 'Match de basket', title: 'Selfie dans les gradins', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-13.jpg', location: 'Moment en famille', title: 'Tendre portrait en noir et blanc', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-14.jpg', location: 'Journée à la neige', title: 'Éclat de rire en doudoune', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-15.jpg', location: 'Bord de mer', title: 'Balade face à l’océan', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-16.jpg', location: 'Moment en famille', title: 'Sourire radieux', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-17.jpg', location: 'Retour de soirée', title: 'Selfie nocturne en voiture', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-18.jpg', location: 'Soirée entre amis', title: 'Ambiance chaleureuse autour d’un verre', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-19.jpg', location: 'Virée nocturne', title: 'Sous les néons bleus', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-20.jpg', location: 'Concours équestre', title: 'Le saut d’obstacle avec style', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-21.jpg', location: 'Match à deux', title: 'Complicité dans les tribunes', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-22.jpg', location: 'À la maison', title: 'Instant tendre avec notre chat', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-23.jpg', location: 'Resto en amoureux', title: 'Burgers gourmands et frites maison', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-24.jpg', location: 'Déjeuner à deux', title: 'Sourire face à l’objectif', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-25.jpg', location: 'Soirée d’anniversaire', title: 'Le gâteau d’anniversaire lumineux', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-26.jpg', location: 'Coucher de soleil', title: 'Doux baiser dans la voiture', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-27.jpg', location: 'Au bord de la piscine', title: 'Enlacés sous le soleil d’été', featured: true },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-28.jpg', location: 'Entre copains', title: 'Souvenir d’équipe', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-29.jpg', location: 'Entre amis', title: 'Belle tablée sous les arbres', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-30.jpg', location: 'Fêtes de village', title: 'Ambiance festive en bleu et blanc', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-31.jpg', location: 'Fêtes d’été', title: 'Sourires en rouge et blanc', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-32.jpg', location: 'Balade en montagne', title: 'Face aux sommets et au lac d’altitude', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-33.jpg', location: 'En altitude', title: 'Tendresse devant le paysage alpin', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-34.jpg', location: 'Randonnée à deux', title: 'Pause complice au sommet', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-35.jpg', location: 'Soirée festive', title: 'Tous ensemble en fête', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-36.jpg', location: 'Coucher de soleil', title: 'Lumière dorée sur la route', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-37.jpg', location: 'Soirée élégante', title: 'Portrait complice sur le canapé', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'video', src: 'media/lifestyle/video-01.mp4', poster: 'media/lifestyle/poster-01.jpg', mime: 'video/mp4', location: 'Au quotidien', title: 'Moment vivant à deux', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'video', src: 'media/lifestyle/video-02.mp4', poster: 'media/lifestyle/poster-02.jpg', mime: 'video/mp4', location: 'Concours complet', title: 'Passage de l’obstacle rocheux', featured: false }
-];
+async function supabaseSelect(table, query) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${query}`, {
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+  });
+  if (!res.ok) throw new Error(`Supabase ${table} : HTTP ${res.status}`);
+  return res.json();
+}
+
+async function loadSeedData() {
+  const res = await fetch('data/seed.json', { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`seed.json : HTTP ${res.status}`);
+  return res.json();
+}
+
+async function loadData() {
+  let rows;
+  let slots;
+  if (USE_SUPABASE) {
+    try {
+      [rows, slots] = await Promise.all([
+        supabaseSelect('memories', 'select=*&order=sort_order.asc.nullslast,created_at.asc'),
+        supabaseSelect('site_images', 'select=slot,media_path')
+      ]);
+      slots = Object.fromEntries(slots.map((s) => [s.slot, s.media_path]));
+    } catch (err) {
+      console.error('Impossible de charger les souvenirs depuis Supabase', err);
+    }
+  }
+  if (!rows) {
+    const seed = await loadSeedData();
+    rows = seed.memories;
+    slots = seed.site_images;
+  }
+  MEMORIES = rows.map(toMemory);
+  SITE_IMAGES = Object.fromEntries(Object.entries(slots || {}).map(([k, v]) => [k, resolveMediaUrl(v)]));
+}
+
+function applySiteImages() {
+  document.querySelectorAll('img[data-slot]').forEach((img) => {
+    const url = SITE_IMAGES[img.dataset.slot];
+    if (url) img.src = url;
+  });
+}
 
 function getItemYear(item) {
   return item.year || CATEGORY_DEFAULT_YEAR[item.category] || 2026;
@@ -804,17 +740,28 @@ document.getElementById('upcomingDownloadBtn').addEventListener('click', () => {
   fb.style.fontWeight = '600';
 });
 
-// Initialisation
-updateHomeStats();
-renderFeatured();
-['albanie', 'majorque', 'paris', 'lifestyle'].forEach((cat) => renderCategory(cat, 'all'));
-buildYearPickerCards();
-resetYearSelection();
+// Initialisation (les souvenirs sont chargés depuis Supabase avant l'affichage)
+async function initApp() {
+  try {
+    await loadData();
+  } catch (err) {
+    console.error('Impossible de charger les souvenirs', err);
+  }
+  applySiteImages();
+  updateHomeStats();
+  renderFeatured();
+  ['albanie', 'majorque', 'paris', 'lifestyle'].forEach((cat) => renderCategory(cat, 'all'));
+  buildYearPickerCards();
+  resetYearSelection();
+  document.body.classList.remove('is-loading');
 
-const initialHash = window.location.hash.replace('#', '');
-if (['accueil', 'albanie', 'majorque', 'paris', 'lifestyle', 'annees', 'voyages'].includes(initialHash)) {
-  switchView(initialHash, false);
+  const initialHash = window.location.hash.replace('#', '');
+  if (['accueil', 'albanie', 'majorque', 'paris', 'lifestyle', 'annees', 'voyages'].includes(initialHash)) {
+    switchView(initialHash, false);
+  }
 }
+
+initApp();
 
 // Enregistrement du Service Worker pour installation sur iPhone et Android
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {

@@ -1,0 +1,2 @@
+# Configuration minimale du CLI Supabase (utilisée par le déploiement automatique).
+project_id = "journal2bord"

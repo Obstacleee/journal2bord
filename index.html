@@ -95,10 +95,10 @@
                 <span>♥ DEPUIS 2024 ♥</span>
               </div>
               <figure class="polaroid polaroid-main">
-                <img src="media/accueil/hero.jpg" alt="Coucher de soleil face à la mer en Albanie" />
+                <img data-slot="hero" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Coucher de soleil face à la mer en Albanie" />
               </figure>
               <figure class="polaroid polaroid-secondary">
-                <img src="media/accueil/souvenir-paris.jpg" alt="Selfie devant la Tour Eiffel à Paris" />
+                <img data-slot="hero_secondary" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Selfie devant la Tour Eiffel à Paris" />
               </figure>
             </div>
           </div>
@@ -119,7 +119,7 @@
         <div class="destinations-grid">
           <article class="dest-card" data-nav="albanie" tabindex="0" role="button">
             <div class="dest-cover">
-              <img src="media/albanie/albanie-25.jpg" alt="Eaux turquoise de Ksamil en Albanie" loading="lazy" />
+              <img data-slot="cover_albanie" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Eaux turquoise de Ksamil en Albanie" loading="lazy" />
               <span class="dest-code">ESCALE 01 • ALB • 2026</span>
             </div>
             <div class="dest-body">
@@ -131,7 +131,7 @@
 
           <article class="dest-card" data-nav="majorque" tabindex="0" role="button">
             <div class="dest-cover">
-              <img src="media/majorque/majorque-54.jpg" alt="Plage et eau turquoise à Majorque" loading="lazy" />
+              <img data-slot="cover_majorque" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Plage et eau turquoise à Majorque" loading="lazy" />
               <span class="dest-code">ESCALE 02 • PMI • 2024 – 2025</span>
             </div>
             <div class="dest-body">
@@ -143,7 +143,7 @@
 
           <article class="dest-card" data-nav="paris" tabindex="0" role="button">
             <div class="dest-cover">
-              <img src="media/paris/paris-09.jpg" alt="Tour Eiffel illuminée la nuit à Paris" loading="lazy" />
+              <img data-slot="cover_paris" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Tour Eiffel illuminée la nuit à Paris" loading="lazy" />
               <span class="dest-code">ESCALE 03 • PAR • 2026</span>
             </div>
             <div class="dest-body">
@@ -155,7 +155,7 @@
 
           <article class="dest-card" data-nav="lifestyle" tabindex="0" role="button">
             <div class="dest-cover">
-              <img src="media/lifestyle/lifestyle-10.jpg" alt="Instants du quotidien et escapades à deux" loading="lazy" />
+              <img data-slot="cover_lifestyle" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Instants du quotidien et escapades à deux" loading="lazy" />
               <span class="dest-code">CHAPITRE 04 • LIFE</span>
             </div>
             <div class="dest-body">
@@ -353,6 +353,7 @@
     <div class="container footer-inner">
       <p class="footer-script">Journal2Bord</p>
       <p class="footer-sub">Albanie • Majorque • Paris • Lifestyle • Années • Prochains voyages — Fait avec amour ♥</p>
+      <a class="footer-admin-link" href="admin.html">Ajouter des souvenirs</a>
     </div>
   </footer>
 
@@ -370,6 +371,7 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

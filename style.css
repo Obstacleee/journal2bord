@@ -985,6 +985,21 @@ button {
   color: var(--ink-muted);
 }
 
+.footer-admin-link {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  opacity: 0.7;
+  text-decoration: none;
+  border-bottom: 1px dotted currentColor;
+}
+
+.footer-admin-link:hover {
+  color: var(--rose-deep);
+  opacity: 1;
+}
+
 /* ==================== LIGHTBOX ==================== */
 .lightbox {
   position: fixed;
